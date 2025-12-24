@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/plugins/AdvancedMapDownloader">
+        <file>icon.png</file>
+    </qresource>
+</RCC>

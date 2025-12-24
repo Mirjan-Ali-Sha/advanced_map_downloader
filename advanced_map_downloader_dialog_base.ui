@@ -1,0 +1,603 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AdvancedMapDownloaderDialogBase</class>
+ <widget class="QDialog" name="AdvancedMapDownloaderDialogBase">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>550</width>
+    <height>650</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Advanced Map Downloader</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout_main">
+   <!-- Coordinate Input Section -->
+   <item>
+    <widget class="QGroupBox" name="groupBox_coordinates">
+     <property name="title">
+      <string>Coordinate Input</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_coord">
+      <!-- Coordinate Type Selection -->
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_coordType">
+        <item>
+         <widget class="QLabel" name="label_coordType">
+          <property name="text">
+           <string>Input Type:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="comboBox_coordType">
+          <item>
+           <property name="text">
+            <string>Lat-Long with Pixels</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>XYZ Tile</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Square Grid</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>WKT</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>WKB</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>GeoJSON</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <!-- Canvas Tools Buttons -->
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_canvasTools">
+        <item>
+         <widget class="QPushButton" name="pushButton_drawCanvas">
+          <property name="text">
+           <string>Draw from Canvas</string>
+          </property>
+          <property name="toolTip">
+           <string>Click on map to capture coordinates (point or rectangle based on input type)</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButton_useCanvas">
+          <property name="text">
+           <string>Use Canvas Extent</string>
+          </property>
+          <property name="toolTip">
+           <string>Use current map view extent as export area</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <!-- Stacked Widget for Different Input Types -->
+      <item>
+       <widget class="QStackedWidget" name="stackedWidget_inputs">
+        <!-- Page 0: Lat-Long with Pixels -->
+        <widget class="QWidget" name="page_latlon">
+         <layout class="QFormLayout" name="formLayout_latlon">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_lat">
+            <property name="text">
+             <string>Latitude:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="lineEdit_lat">
+            <property name="placeholderText">
+             <string>e.g., 28.6139</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_lon">
+            <property name="text">
+             <string>Longitude:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="lineEdit_lon">
+            <property name="placeholderText">
+             <string>e.g., 77.2090</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_widthPx">
+            <property name="text">
+             <string>Width (pixels):</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="spinBox_widthPx">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>20000</number>
+            </property>
+            <property name="value">
+             <number>5000</number>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="label_heightPx">
+            <property name="text">
+             <string>Height (pixels):</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QSpinBox" name="spinBox_heightPx">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>20000</number>
+            </property>
+            <property name="value">
+             <number>5000</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <!-- Page 1: XYZ Tile -->
+        <widget class="QWidget" name="page_xyz">
+         <layout class="QFormLayout" name="formLayout_xyz">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_z">
+            <property name="text">
+             <string>Z (Zoom level):</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QSpinBox" name="spinBox_z">
+            <property name="minimum">
+             <number>0</number>
+            </property>
+            <property name="maximum">
+             <number>22</number>
+            </property>
+            <property name="value">
+             <number>14</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_x">
+            <property name="text">
+             <string>X (Tile X):</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="spinBox_x">
+            <property name="minimum">
+             <number>0</number>
+            </property>
+            <property name="maximum">
+             <number>999999999</number>
+            </property>
+            <property name="value">
+             <number>0</number>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_y">
+            <property name="text">
+             <string>Y (Tile Y):</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="spinBox_y">
+            <property name="minimum">
+             <number>0</number>
+            </property>
+            <property name="maximum">
+             <number>999999999</number>
+            </property>
+            <property name="value">
+             <number>0</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <!-- Page 2: Square Grid -->
+        <widget class="QWidget" name="page_grid">
+         <layout class="QFormLayout" name="formLayout_grid">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_gridLat">
+            <property name="text">
+             <string>Center Latitude:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="lineEdit_gridLat">
+            <property name="placeholderText">
+             <string>e.g., 28.6139</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_gridLon">
+            <property name="text">
+             <string>Center Longitude:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="lineEdit_gridLon">
+            <property name="placeholderText">
+             <string>e.g., 77.2090</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_gridSize">
+            <property name="text">
+             <string>Grid Size:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QDoubleSpinBox" name="spinBox_gridSize">
+            <property name="minimum">
+             <double>0.01</double>
+            </property>
+            <property name="maximum">
+             <double>1000000.00</double>
+            </property>
+            <property name="value">
+             <double>1000.00</double>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="label_gridUnit">
+            <property name="text">
+             <string>Unit:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QComboBox" name="comboBox_gridUnit">
+            <item>
+             <property name="text">
+              <string>meters</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>kilometers</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>miles</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>nautical_miles</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <!-- Page 3: WKT -->
+        <widget class="QWidget" name="page_wkt">
+         <layout class="QVBoxLayout" name="verticalLayout_wkt">
+          <item>
+           <widget class="QLabel" name="label_wkt">
+            <property name="text">
+             <string>WKT Geometry (WGS84):</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPlainTextEdit" name="plainTextEdit_wkt">
+            <property name="placeholderText">
+             <string>POLYGON ((lon1 lat1, lon2 lat2, ...))</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <!-- Page 4: WKB -->
+        <widget class="QWidget" name="page_wkb">
+         <layout class="QVBoxLayout" name="verticalLayout_wkb">
+          <item>
+           <widget class="QLabel" name="label_wkb">
+            <property name="text">
+             <string>WKB Hex String (WGS84):</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPlainTextEdit" name="plainTextEdit_wkb">
+            <property name="placeholderText">
+             <string>01030000...</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <!-- Page 5: GeoJSON -->
+        <widget class="QWidget" name="page_geojson">
+         <layout class="QVBoxLayout" name="verticalLayout_geojson">
+          <item>
+           <widget class="QLabel" name="label_geojson">
+            <property name="text">
+             <string>GeoJSON Geometry (WGS84):</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPlainTextEdit" name="plainTextEdit_geojson">
+            <property name="placeholderText">
+             <string>{"type": "Polygon", "coordinates": [[[lon1, lat1], ...]]}</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <!-- Resolution Section -->
+   <item>
+    <widget class="QGroupBox" name="groupBox_resolution">
+     <property name="title">
+      <string>Resolution</string>
+     </property>
+     <layout class="QFormLayout" name="formLayout_resolution">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_gsd">
+        <property name="text">
+         <string>GSD (meters/pixel):</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QDoubleSpinBox" name="spinBox_gsd">
+        <property name="decimals">
+         <number>2</number>
+        </property>
+        <property name="minimum">
+         <double>0.01</double>
+        </property>
+        <property name="maximum">
+         <double>1000.00</double>
+        </property>
+        <property name="value">
+         <double>5.00</double>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <!-- Layer Selection Section -->
+   <item>
+    <widget class="QGroupBox" name="groupBox_layer">
+     <property name="title">
+      <string>Layer Selection</string>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout_layer">
+      <item>
+       <widget class="QComboBox" name="comboBox_layer"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <!-- Output Section -->
+   <item>
+    <widget class="QGroupBox" name="groupBox_output">
+     <property name="title">
+      <string>Output</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_output">
+      <item>
+       <layout class="QFormLayout" name="formLayout_format">
+        <item row="0" column="0">
+         <widget class="QLabel" name="label_format">
+          <property name="text">
+           <string>Format:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QComboBox" name="comboBox_format">
+          <item>
+           <property name="text">
+            <string>GeoTIFF (.tif)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>PNG + World File (.png + .pgw)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>JPEG + World File (.jpg + .jgw)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>BMP + World File (.bmp + .bpw)</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_path">
+        <item>
+         <widget class="QLineEdit" name="lineEdit_output">
+          <property name="placeholderText">
+           <string>Select output file path...</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButton_browse">
+          <property name="text">
+           <string>Browse...</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <!-- Options Section -->
+   <item>
+    <widget class="QGroupBox" name="groupBox_options">
+     <property name="title">
+      <string>Options</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_options">
+      <item>
+       <widget class="QCheckBox" name="checkBox_loadLayer">
+        <property name="text">
+         <string>Load exported image as layer in QGIS</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <!-- Progress Section -->
+   <item>
+    <widget class="QGroupBox" name="groupBox_progress">
+     <property name="title">
+      <string>Progress</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_progress">
+      <item>
+       <widget class="QProgressBar" name="progressBar">
+        <property name="value">
+         <number>0</number>
+        </property>
+        <property name="textVisible">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="label_status">
+        <property name="text">
+         <string>Ready</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <!-- Spacer -->
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>10</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <!-- Action Buttons -->
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_buttons">
+     <item>
+      <widget class="QPushButton" name="pushButton_download">
+       <property name="text">
+        <string>Download</string>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>120</width>
+         <height>30</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_buttons">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButton_close">
+       <property name="text">
+        <string>Close</string>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>30</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
