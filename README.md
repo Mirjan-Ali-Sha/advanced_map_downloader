@@ -5,7 +5,7 @@ A QGIS plugin for downloading georeferenced maps with multiple coordinate input 
 **Part of MAS Raster Processing tools.**
 
 ## How to Use
-
+**Open the map in QGIS Layer**: Open the map you wants to download (any xyz tile map, WMS/WMTS map etc.). Now follow the below steps;
 ### Quick Start
 1. **Open the plugin**: Click the icon in **MAS Raster Processing** toolbar, or go to **Raster** → **MAS Raster Processing** → **Advanced Map Downloader**
 
@@ -80,3 +80,4 @@ All formats are **georeferenced**:
 ## License
 
 MIT License - see LICENSE file for details.
+
